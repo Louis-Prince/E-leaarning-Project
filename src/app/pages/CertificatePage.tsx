@@ -1,8 +1,8 @@
-import React, { useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { Card, CardContent } from '../components/ui/card';
-import { Button } from '../components/ui/button';
-import { Badge } from '../components/ui/badge';
+import React, { useEffect } from "react";
+import { useParams, Link } from "react-router-dom";
+import { Card, CardContent } from "../components/ui/card";
+import { Button } from "../components/ui/button";
+import { Badge } from "../components/ui/badge";
 import {
   Award,
   Download,
@@ -11,22 +11,22 @@ import {
   Trophy,
   Star,
   ArrowRight,
-} from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { toast } from 'sonner';
+} from "lucide-react";
+import { useApp } from "../context/AppContext";
+import { toast } from "sonner";
 
 export const CertificatePage: React.FC = () => {
   const { courseId } = useParams();
   const { courses, user, completeCourse } = useApp();
 
-  const course = courses.find(c => c.id === courseId);
+  const course = courses.find((c) => c.id === courseId);
   const isCompleted = user?.completedCourses.includes(courseId!);
 
   // Automatically mark course as complete when certificate page loads
   useEffect(() => {
     if (courseId && !isCompleted) {
       completeCourse(courseId);
-      toast.success('Congratulations! Course marked as completed!');
+      toast.success("Congratulations! Course marked as completed!");
     }
   }, [courseId, isCompleted, completeCourse]);
 
@@ -44,22 +44,22 @@ export const CertificatePage: React.FC = () => {
   }
 
   const handleDownload = () => {
-    toast.success('Certificate downloaded successfully!');
+    toast.success("Certificate downloaded successfully!");
   };
 
   const handleShare = () => {
-    toast.success('Share link copied to clipboard!');
+    toast.success("Share link copied to clipboard!");
   };
 
   const handleComplete = () => {
     completeCourse(courseId!);
-    toast.success('Course marked as completed!');
+    toast.success("Course marked as completed!");
   };
 
-  const today = new Date().toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
+  const today = new Date().toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
   });
 
   return (
@@ -72,7 +72,8 @@ export const CertificatePage: React.FC = () => {
           </div>
           <h1 className="text-4xl mb-4">🎉 Congratulations! 🎉</h1>
           <p className="text-xl text-gray-600">
-            You've successfully completed <span className="font-medium">{course.title}</span>
+            You've successfully completed{" "}
+            <span className="font-medium">{course.title}</span>
           </p>
         </div>
 
@@ -87,19 +88,23 @@ export const CertificatePage: React.FC = () => {
                     {/* Decorative elements */}
                     <div className="absolute top-0 left-0 w-32 h-32 border-l-4 border-t-4 border-blue-600 opacity-20" />
                     <div className="absolute bottom-0 right-0 w-32 h-32 border-r-4 border-b-4 border-purple-600 opacity-20" />
-                    
+
                     <div className="relative z-10">
                       <Award className="w-16 h-16 text-yellow-500 mx-auto mb-6" />
-                      
-                      <h2 className="text-3xl mb-2">Certificate of Completion</h2>
+
+                      <h2 className="text-3xl mb-2">
+                        Certificate of Completion
+                      </h2>
                       <p className="text-gray-600 mb-8">This certifies that</p>
-                      
+
                       <h3 className="text-4xl mb-8 font-serif">{user?.name}</h3>
-                      
-                      <p className="text-gray-600 mb-4">has successfully completed</p>
-                      
+
+                      <p className="text-gray-600 mb-4">
+                        has successfully completed
+                      </p>
+
                       <h4 className="text-2xl mb-8">{course.title}</h4>
-                      
+
                       <div className="flex items-center justify-center space-x-12 mb-8">
                         <div>
                           <p className="text-sm text-gray-600 mb-1">Date</p>
@@ -110,7 +115,7 @@ export const CertificatePage: React.FC = () => {
                           <p className="font-medium">{course.duration}</p>
                         </div>
                       </div>
-                      
+
                       <div className="flex items-center justify-center space-x-8 pt-8 border-t">
                         <div className="text-center">
                           <div className="w-24 h-px bg-gray-800 mb-2 mx-auto" />
@@ -119,7 +124,7 @@ export const CertificatePage: React.FC = () => {
                         </div>
                         <div className="text-center">
                           <div className="w-24 h-px bg-gray-800 mb-2 mx-auto" />
-                          <p className="text-sm">LearnHub</p>
+                          <p className="text-sm">NISR LearnHub</p>
                           <p className="text-xs text-gray-600">Platform</p>
                         </div>
                       </div>
@@ -129,11 +134,18 @@ export const CertificatePage: React.FC = () => {
 
                 {/* Actions */}
                 <div className="p-6 bg-gray-50 border-t flex flex-wrap gap-3 justify-center">
-                  <Button onClick={handleDownload} className="flex items-center">
+                  <Button
+                    onClick={handleDownload}
+                    className="flex items-center"
+                  >
                     <Download className="mr-2 h-4 w-4" />
                     Download Certificate
                   </Button>
-                  <Button variant="outline" onClick={handleShare} className="flex items-center">
+                  <Button
+                    variant="outline"
+                    onClick={handleShare}
+                    className="flex items-center"
+                  >
                     <Share2 className="mr-2 h-4 w-4" />
                     Share on LinkedIn
                   </Button>
@@ -153,7 +165,9 @@ export const CertificatePage: React.FC = () => {
                 </h3>
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-gray-600">Completion Rate</span>
+                    <span className="text-sm text-gray-600">
+                      Completion Rate
+                    </span>
                     <Badge className="bg-green-600">100%</Badge>
                   </div>
                   <div className="flex items-center justify-between">
@@ -161,7 +175,9 @@ export const CertificatePage: React.FC = () => {
                     <span className="font-medium">{course.duration}</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-gray-600">Lessons Completed</span>
+                    <span className="text-sm text-gray-600">
+                      Lessons Completed
+                    </span>
                     <span className="font-medium">{course.lessonsCount}</span>
                   </div>
                   <div className="flex items-center justify-between">
@@ -223,24 +239,34 @@ export const CertificatePage: React.FC = () => {
           <CardContent className="p-6">
             <h3 className="text-xl mb-4">Continue Learning</h3>
             <p className="text-gray-600 mb-4">
-              Based on your interest in {course.category}, you might enjoy these courses:
+              Based on your interest in {course.category}, you might enjoy these
+              courses:
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {courses
-                .filter(c => c.category === course.category && c.id !== course.id)
+                .filter(
+                  (c) => c.category === course.category && c.id !== course.id,
+                )
                 .slice(0, 3)
-                .map(relatedCourse => (
-                  <Link key={relatedCourse.id} to={`/course/${relatedCourse.id}`}>
+                .map((relatedCourse) => (
+                  <Link
+                    key={relatedCourse.id}
+                    to={`/course/${relatedCourse.id}`}
+                  >
                     <div className="border rounded-lg p-4 hover:shadow-md transition-shadow">
                       <img
                         src={relatedCourse.thumbnail}
                         alt={relatedCourse.title}
                         className="w-full h-32 object-cover rounded-lg mb-3"
                       />
-                      <h4 className="font-medium mb-2 line-clamp-2">{relatedCourse.title}</h4>
+                      <h4 className="font-medium mb-2 line-clamp-2">
+                        {relatedCourse.title}
+                      </h4>
                       <div className="flex items-center justify-between text-sm">
                         <Badge variant="outline">{relatedCourse.level}</Badge>
-                        <span className="text-gray-600">{relatedCourse.duration}</span>
+                        <span className="text-gray-600">
+                          {relatedCourse.duration}
+                        </span>
                       </div>
                     </div>
                   </Link>

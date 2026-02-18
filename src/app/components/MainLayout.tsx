@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Button } from './ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import React, { useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Button } from "./ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,8 +9,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from './ui/dropdown-menu';
-import { Input } from './ui/input';
+} from "./ui/dropdown-menu";
+import { Input } from "./ui/input";
 import {
   GraduationCap,
   LayoutDashboard,
@@ -23,8 +23,8 @@ import {
   Menu,
   X,
   CreditCard,
-} from 'lucide-react';
-import { useApp } from '../context/AppContext';
+} from "lucide-react";
+import { useApp } from "../context/AppContext";
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -37,14 +37,14 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navigation = [
-    { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-    { name: 'Courses', href: '/courses', icon: BookOpen },
-    { name: 'Pricing', href: '/pricing', icon: CreditCard },
+    { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+    { name: "Courses", href: "/courses", icon: BookOpen },
+    { name: "Pricing", href: "/pricing", icon: CreditCard },
   ];
 
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    navigate("/login");
   };
 
   const isActive = (path: string) => location.pathname === path;
@@ -60,17 +60,17 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
               <div className="w-10 h-10 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center">
                 <GraduationCap className="w-6 h-6 text-white" />
               </div>
-              <span className="text-xl hidden sm:block">LearnHub</span>
+              <span className="text-xl hidden sm:block"> NISR LearnHub</span>
             </Link>
 
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center space-x-1">
-              {navigation.map(item => {
+              {navigation.map((item) => {
                 const Icon = item.icon;
                 return (
                   <Link key={item.name} to={item.href}>
                     <Button
-                      variant={isActive(item.href) ? 'secondary' : 'ghost'}
+                      variant={isActive(item.href) ? "secondary" : "ghost"}
                       className="flex items-center"
                     >
                       <Icon className="w-4 h-4 mr-2" />
@@ -96,14 +96,17 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
 
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="relative h-10 w-10 rounded-full">
+                  <Button
+                    variant="ghost"
+                    className="relative h-10 w-10 rounded-full"
+                  >
                     <Avatar>
                       <AvatarImage src={user?.avatar} alt={user?.name} />
                       <AvatarFallback>
                         {user?.name
-                          ?.split(' ')
-                          .map(n => n[0])
-                          .join('')
+                          ?.split(" ")
+                          .map((n) => n[0])
+                          .join("")
                           .toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
@@ -117,11 +120,11 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                     </div>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={() => navigate('/profile')}>
+                  <DropdownMenuItem onClick={() => navigate("/profile")}>
                     <User className="mr-2 h-4 w-4" />
                     Profile
                   </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => navigate('/settings')}>
+                  <DropdownMenuItem onClick={() => navigate("/settings")}>
                     <Settings className="mr-2 h-4 w-4" />
                     Settings
                   </DropdownMenuItem>
@@ -140,7 +143,11 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 className="md:hidden"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               >
-                {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+                {mobileMenuOpen ? (
+                  <X className="h-6 w-6" />
+                ) : (
+                  <Menu className="h-6 w-6" />
+                )}
               </Button>
             </div>
           </div>
@@ -150,7 +157,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-gray-200 bg-white">
             <nav className="px-4 py-4 space-y-2">
-              {navigation.map(item => {
+              {navigation.map((item) => {
                 const Icon = item.icon;
                 return (
                   <Link
@@ -159,7 +166,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     <Button
-                      variant={isActive(item.href) ? 'secondary' : 'ghost'}
+                      variant={isActive(item.href) ? "secondary" : "ghost"}
                       className="w-full justify-start"
                     >
                       <Icon className="w-4 h-4 mr-2" />

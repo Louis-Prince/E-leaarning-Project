@@ -1,17 +1,17 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Card, CardContent } from '../components/ui/card';
-import { Button } from '../components/ui/button';
-import { Badge } from '../components/ui/badge';
-import { Checkbox } from '../components/ui/checkbox';
-import { Label } from '../components/ui/label';
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { Card, CardContent } from "../components/ui/card";
+import { Button } from "../components/ui/button";
+import { Badge } from "../components/ui/badge";
+import { Checkbox } from "../components/ui/checkbox";
+import { Label } from "../components/ui/label";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '../components/ui/select';
+} from "../components/ui/select";
 import {
   BookOpen,
   Clock,
@@ -21,74 +21,77 @@ import {
   X,
   DollarSign,
   Search,
-} from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { MainLayout } from '../components/MainLayout';
-import { Input } from '../components/ui/input';
+} from "lucide-react";
+import { useApp } from "../context/AppContext";
+import { MainLayout } from "../components/MainLayout";
+import { Input } from "../components/ui/input";
 
 export const CoursesPage: React.FC = () => {
   const { courses } = useApp();
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedLevels, setSelectedLevels] = useState<string[]>([]);
-  const [priceFilter, setPriceFilter] = useState<string>('all');
-  const [sortBy, setSortBy] = useState('popular');
+  const [priceFilter, setPriceFilter] = useState<string>("all");
+  const [sortBy, setSortBy] = useState("popular");
   const [showFilters, setShowFilters] = useState(false);
 
-  const categories = Array.from(new Set(courses.map(c => c.category)));
-  const levels = ['Beginner', 'Intermediate', 'Advanced'];
+  const categories = Array.from(new Set(courses.map((c) => c.category)));
+  const levels = ["Beginner", "Intermediate", "Advanced"];
 
   const toggleCategory = (category: string) => {
-    setSelectedCategories(prev =>
+    setSelectedCategories((prev) =>
       prev.includes(category)
-        ? prev.filter(c => c !== category)
-        : [...prev, category]
+        ? prev.filter((c) => c !== category)
+        : [...prev, category],
     );
   };
 
   const toggleLevel = (level: string) => {
-    setSelectedLevels(prev =>
-      prev.includes(level) ? prev.filter(l => l !== level) : [...prev, level]
+    setSelectedLevels((prev) =>
+      prev.includes(level) ? prev.filter((l) => l !== level) : [...prev, level],
     );
   };
 
-  const filteredCourses = courses.filter(course => {
+  const filteredCourses = courses.filter((course) => {
     const matchesSearch =
       course.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       course.description.toLowerCase().includes(searchQuery.toLowerCase());
 
     const matchesCategory =
-      selectedCategories.length === 0 || selectedCategories.includes(course.category);
+      selectedCategories.length === 0 ||
+      selectedCategories.includes(course.category);
 
     const matchesLevel =
       selectedLevels.length === 0 || selectedLevels.includes(course.level);
 
     const matchesPrice =
-      priceFilter === 'all' ||
-      (priceFilter === 'free' && course.isFree) ||
-      (priceFilter === 'paid' && !course.isFree);
+      priceFilter === "all" ||
+      (priceFilter === "free" && course.isFree) ||
+      (priceFilter === "paid" && !course.isFree);
 
     return matchesSearch && matchesCategory && matchesLevel && matchesPrice;
   });
 
   const sortedCourses = [...filteredCourses].sort((a, b) => {
-    if (sortBy === 'popular') return b.studentsCount - a.studentsCount;
-    if (sortBy === 'rating') return b.rating - a.rating;
-    if (sortBy === 'newest') return 0; // Mock - would use date
-    if (sortBy === 'price-low') return a.price - b.price;
-    if (sortBy === 'price-high') return b.price - a.price;
+    if (sortBy === "popular") return b.studentsCount - a.studentsCount;
+    if (sortBy === "rating") return b.rating - a.rating;
+    if (sortBy === "newest") return 0; // Mock - would use date
+    if (sortBy === "price-low") return a.price - b.price;
+    if (sortBy === "price-high") return b.price - a.price;
     return 0;
   });
 
   const clearFilters = () => {
     setSelectedCategories([]);
     setSelectedLevels([]);
-    setPriceFilter('all');
-    setSearchQuery('');
+    setPriceFilter("all");
+    setSearchQuery("");
   };
 
   const activeFiltersCount =
-    selectedCategories.length + selectedLevels.length + (priceFilter !== 'all' ? 1 : 0);
+    selectedCategories.length +
+    selectedLevels.length +
+    (priceFilter !== "all" ? 1 : 0);
 
   return (
     <MainLayout>
@@ -109,7 +112,7 @@ export const CoursesPage: React.FC = () => {
               type="search"
               placeholder="Search for courses..."
               value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
+              onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-10"
             />
           </div>
@@ -168,30 +171,39 @@ export const CoursesPage: React.FC = () => {
                     <div className="flex items-center space-x-2">
                       <Checkbox
                         id="price-all"
-                        checked={priceFilter === 'all'}
-                        onCheckedChange={() => setPriceFilter('all')}
+                        checked={priceFilter === "all"}
+                        onCheckedChange={() => setPriceFilter("all")}
                       />
-                      <Label htmlFor="price-all" className="text-sm cursor-pointer">
+                      <Label
+                        htmlFor="price-all"
+                        className="text-sm cursor-pointer"
+                      >
                         All Courses
                       </Label>
                     </div>
                     <div className="flex items-center space-x-2">
                       <Checkbox
                         id="price-free"
-                        checked={priceFilter === 'free'}
-                        onCheckedChange={() => setPriceFilter('free')}
+                        checked={priceFilter === "free"}
+                        onCheckedChange={() => setPriceFilter("free")}
                       />
-                      <Label htmlFor="price-free" className="text-sm cursor-pointer">
+                      <Label
+                        htmlFor="price-free"
+                        className="text-sm cursor-pointer"
+                      >
                         Free
                       </Label>
                     </div>
                     <div className="flex items-center space-x-2">
                       <Checkbox
                         id="price-paid"
-                        checked={priceFilter === 'paid'}
-                        onCheckedChange={() => setPriceFilter('paid')}
+                        checked={priceFilter === "paid"}
+                        onCheckedChange={() => setPriceFilter("paid")}
                       />
-                      <Label htmlFor="price-paid" className="text-sm cursor-pointer">
+                      <Label
+                        htmlFor="price-paid"
+                        className="text-sm cursor-pointer"
+                      >
                         Paid
                       </Label>
                     </div>
@@ -202,14 +214,17 @@ export const CoursesPage: React.FC = () => {
                 <div className="mb-6">
                   <h4 className="text-sm font-medium mb-3">Level</h4>
                   <div className="space-y-2">
-                    {levels.map(level => (
+                    {levels.map((level) => (
                       <div key={level} className="flex items-center space-x-2">
                         <Checkbox
                           id={`level-${level}`}
                           checked={selectedLevels.includes(level)}
                           onCheckedChange={() => toggleLevel(level)}
                         />
-                        <Label htmlFor={`level-${level}`} className="text-sm cursor-pointer">
+                        <Label
+                          htmlFor={`level-${level}`}
+                          className="text-sm cursor-pointer"
+                        >
                           {level}
                         </Label>
                       </div>
@@ -221,8 +236,11 @@ export const CoursesPage: React.FC = () => {
                 <div>
                   <h4 className="text-sm font-medium mb-3">Category</h4>
                   <div className="space-y-2">
-                    {categories.map(category => (
-                      <div key={category} className="flex items-center space-x-2">
+                    {categories.map((category) => (
+                      <div
+                        key={category}
+                        className="flex items-center space-x-2"
+                      >
                         <Checkbox
                           id={`category-${category}`}
                           checked={selectedCategories.includes(category)}
@@ -249,7 +267,7 @@ export const CoursesPage: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {sortedCourses.map(course => (
+              {sortedCourses.map((course) => (
                 <Link key={course.id} to={`/course/${course.id}`}>
                   <Card className="h-full hover:shadow-lg transition-shadow cursor-pointer">
                     <CardContent className="p-0">
@@ -260,14 +278,18 @@ export const CoursesPage: React.FC = () => {
                           className="w-full h-48 object-cover rounded-t-lg"
                         />
                         {course.isFree && (
-                          <Badge className="absolute top-3 right-3 bg-green-600">Free</Badge>
+                          <Badge className="absolute top-3 right-3 bg-green-600">
+                            Free
+                          </Badge>
                         )}
                       </div>
                       <div className="p-4">
                         <Badge variant="secondary" className="mb-2">
                           {course.category}
                         </Badge>
-                        <h3 className="font-medium mb-2 line-clamp-2">{course.title}</h3>
+                        <h3 className="font-medium mb-2 line-clamp-2">
+                          {course.title}
+                        </h3>
                         <p className="text-sm text-gray-600 mb-3 line-clamp-2">
                           {course.description}
                         </p>
@@ -278,7 +300,9 @@ export const CoursesPage: React.FC = () => {
                             alt={course.instructor.name}
                             className="w-6 h-6 rounded-full"
                           />
-                          <span className="text-sm text-gray-600">{course.instructor.name}</span>
+                          <span className="text-sm text-gray-600">
+                            {course.instructor.name}
+                          </span>
                         </div>
 
                         <div className="flex items-center justify-between mb-3 text-sm text-gray-600">
@@ -288,7 +312,9 @@ export const CoursesPage: React.FC = () => {
                           </div>
                           <div className="flex items-center">
                             <Users className="w-4 h-4 mr-1" />
-                            <span>{(course.studentsCount / 1000).toFixed(1)}k</span>
+                            <span>
+                              {(course.studentsCount / 1000).toFixed(1)}k
+                            </span>
                           </div>
                           <div className="flex items-center">
                             <Clock className="w-4 h-4 mr-1" />
@@ -302,7 +328,7 @@ export const CoursesPage: React.FC = () => {
                             {course.isFree ? (
                               <span className="text-green-600">Free</span>
                             ) : (
-                              <span>${course.price}</span>
+                              <span>Frw {course.price}</span>
                             )}
                           </div>
                         </div>

@@ -1,18 +1,24 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Button } from '../components/ui/button';
-import { Input } from '../components/ui/input';
-import { Label } from '../components/ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
-import { Separator } from '../components/ui/separator';
-import { Checkbox } from '../components/ui/checkbox';
-import { GraduationCap, User, Mail, Lock, Chrome, Github } from 'lucide-react';
-import { useApp } from '../context/AppContext';
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
+import { Label } from "../components/ui/label";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "../components/ui/card";
+import { Separator } from "../components/ui/separator";
+import { Checkbox } from "../components/ui/checkbox";
+import { GraduationCap, User, Mail, Lock, Chrome, Github } from "lucide-react";
+import { useApp } from "../context/AppContext";
 
 export const SignupPage: React.FC = () => {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [acceptTerms, setAcceptTerms] = useState(false);
   const { signup } = useApp();
   const navigate = useNavigate();
@@ -21,14 +27,14 @@ export const SignupPage: React.FC = () => {
     e.preventDefault();
     if (acceptTerms) {
       signup(name, email, password);
-      navigate('/onboarding');
+      navigate("/onboarding");
     }
   };
 
   const handleSocialSignup = (provider: string) => {
     // Mock social signup
-    signup('Demo User', 'demo@example.com', 'password');
-    navigate('/onboarding');
+    signup("Demo User", "demo@example.com", "password");
+    navigate("/onboarding");
   };
 
   return (
@@ -39,13 +45,17 @@ export const SignupPage: React.FC = () => {
             <GraduationCap className="w-8 h-8 text-white" />
           </div>
           <h1 className="text-3xl mb-2">Start learning today</h1>
-          <p className="text-gray-600">Create your account and unlock thousands of courses</p>
+          <p className="text-gray-600">
+            Create your account and unlock thousands of courses
+          </p>
         </div>
 
         <Card className="shadow-lg">
           <CardHeader>
             <CardTitle>Create your account</CardTitle>
-            <CardDescription>Sign up to begin your learning journey</CardDescription>
+            <CardDescription>
+              Sign up to begin your learning journey
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -56,7 +66,7 @@ export const SignupPage: React.FC = () => {
                   <Input
                     id="name"
                     type="text"
-                    placeholder="John Doe"
+                    placeholder="GATAMBA Louis Prince"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     className="pl-10"
@@ -95,24 +105,28 @@ export const SignupPage: React.FC = () => {
                     required
                   />
                 </div>
-                <p className="text-xs text-gray-500">Must be at least 8 characters</p>
+                <p className="text-xs text-gray-500">
+                  Must be at least 8 characters
+                </p>
               </div>
 
               <div className="flex items-start space-x-2">
                 <Checkbox
                   id="terms"
                   checked={acceptTerms}
-                  onCheckedChange={(checked) => setAcceptTerms(checked as boolean)}
+                  onCheckedChange={(checked) =>
+                    setAcceptTerms(checked as boolean)
+                  }
                 />
                 <label
                   htmlFor="terms"
                   className="text-sm text-gray-600 leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                 >
-                  I agree to the{' '}
+                  I agree to the{" "}
                   <Link to="/terms" className="text-blue-600 hover:underline">
                     Terms of Service
-                  </Link>{' '}
-                  and{' '}
+                  </Link>{" "}
+                  and{" "}
                   <Link to="/privacy" className="text-blue-600 hover:underline">
                     Privacy Policy
                   </Link>
@@ -130,7 +144,9 @@ export const SignupPage: React.FC = () => {
                   <Separator />
                 </div>
                 <div className="relative flex justify-center text-xs uppercase">
-                  <span className="bg-white px-2 text-gray-500">Or sign up with</span>
+                  <span className="bg-white px-2 text-gray-500">
+                    Or sign up with
+                  </span>
                 </div>
               </div>
 
@@ -138,7 +154,7 @@ export const SignupPage: React.FC = () => {
                 <Button
                   type="button"
                   variant="outline"
-                  onClick={() => handleSocialSignup('google')}
+                  onClick={() => handleSocialSignup("google")}
                   className="w-full"
                 >
                   <Chrome className="mr-2 h-4 w-4" />
@@ -147,7 +163,7 @@ export const SignupPage: React.FC = () => {
                 <Button
                   type="button"
                   variant="outline"
-                  onClick={() => handleSocialSignup('github')}
+                  onClick={() => handleSocialSignup("github")}
                   className="w-full"
                 >
                   <Github className="mr-2 h-4 w-4" />
@@ -157,7 +173,7 @@ export const SignupPage: React.FC = () => {
             </div>
 
             <p className="mt-6 text-center text-sm text-gray-600">
-              Already have an account?{' '}
+              Already have an account?{" "}
               <Link to="/login" className="text-blue-600 hover:underline">
                 Log in
               </Link>

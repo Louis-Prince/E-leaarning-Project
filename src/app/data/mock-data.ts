@@ -84,7 +84,7 @@ export interface Question {
 export const mockInstructors: Instructor[] = [
   {
     id: '1',
-    name: 'Dr. Sarah Johnson',
+    name: 'Dr. GATAMBA Louis Prince',
     title: 'Senior Web Developer & Instructor',
     bio: 'With over 10 years of experience in web development and 5 years teaching online, Sarah has helped thousands of students master modern web technologies.',
     avatar: 'https://images.unsplash.com/photo-1573497161161-c3e73707e25c?w=400',
@@ -94,7 +94,7 @@ export const mockInstructors: Instructor[] = [
   },
   {
     id: '2',
-    name: 'Michael Chen',
+    name: 'Louis Prince',
     title: 'Data Science Expert',
     bio: 'Former data scientist at leading tech companies, now dedicated to making data science accessible to everyone.',
     avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400',
@@ -104,7 +104,7 @@ export const mockInstructors: Instructor[] = [
   },
   {
     id: '3',
-    name: 'Emily Rodriguez',
+    name: 'Happy GIKUNDIRO',
     title: 'UX/UI Design Lead',
     bio: 'Award-winning designer with a passion for creating beautiful and functional user experiences.',
     avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400',
@@ -170,7 +170,7 @@ export const mockCourses: Course[] = [
     description: 'Master Python, statistics, machine learning algorithms, and deep learning. Work on real-world data science projects.',
     category: 'Data Science',
     level: 'Intermediate',
-    price: 99.99,
+    price: 100000,
     duration: '60 hours',
     lessonsCount: 204,
     studentsCount: 32100,
@@ -236,7 +236,7 @@ export const mockCourses: Course[] = [
     description: 'Deep dive into React patterns, performance optimization, testing, and building scalable applications.',
     category: 'Web Development',
     level: 'Advanced',
-    price: 149.99,
+    price: 150000,
     duration: '50 hours',
     lessonsCount: 180,
     studentsCount: 18500,
@@ -291,7 +291,7 @@ export const mockCourses: Course[] = [
     description: 'Master AWS services, cloud architecture, deployment, and DevOps practices.',
     category: 'Cloud Computing',
     level: 'Intermediate',
-    price: 129.99,
+    price: 120000,
     duration: '45 hours',
     lessonsCount: 165,
     studentsCount: 22300,
@@ -363,8 +363,8 @@ export const mockQuiz: Quiz = {
 
 export const mockUser: User = {
   id: '1',
-  name: 'Alex Thompson',
-  email: 'alex.thompson@example.com',
+  name: 'Prince GATAMBA',
+  email: 'prince.gatamba@example.com',
   avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400',
   role: 'student',
   enrolledCourses: ['1', '2'],
