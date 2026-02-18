@@ -17,13 +17,16 @@ import {
   Edit,
   Camera,
   Trophy,
+  Download,
+  Eye,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { MainLayout } from '../components/MainLayout';
 import { toast } from 'sonner';
+import { Link } from 'react-router-dom';
 
 export const ProfilePage: React.FC = () => {
-  const { user, enrolledCourses } = useApp();
+  const { user, enrolledCourses, courses } = useApp();
   const [isEditing, setIsEditing] = useState(false);
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
@@ -36,6 +39,15 @@ export const ProfilePage: React.FC = () => {
   const totalHoursLearned = 42; // Mock data
   const coursesCompleted = user?.completedCourses.length || 0;
   const coursesInProgress = enrolledCourses.length;
+
+  // Get completed courses
+  const completedCourses = courses.filter(course =>
+    user?.completedCourses.includes(course.id)
+  );
+
+  const handleDownloadCertificate = (courseName: string) => {
+    toast.success(`Certificate for ${courseName} downloaded!`);
+  };
 
   return (
     <MainLayout>
@@ -140,8 +152,9 @@ export const ProfilePage: React.FC = () => {
         </Card>
 
         <Tabs defaultValue="courses" className="w-full">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="courses">My Courses</TabsTrigger>
+            <TabsTrigger value="certificates">Certificates</TabsTrigger>
             <TabsTrigger value="achievements">Achievements</TabsTrigger>
             <TabsTrigger value="activity">Activity</TabsTrigger>
           </TabsList>
@@ -182,6 +195,72 @@ export const ProfilePage: React.FC = () => {
                           </div>
                           <Progress value={45} />
                           <p className="text-sm text-gray-600">12 of 27 lessons completed</p>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))
+            )}
+          </TabsContent>
+
+          <TabsContent value="certificates" className="space-y-4 mt-6">
+            {completedCourses.length === 0 ? (
+              <Card>
+                <CardContent className="p-12 text-center">
+                  <Trophy className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                  <h3 className="text-lg mb-2">No certificates yet</h3>
+                  <p className="text-gray-600">Complete a course to earn a certificate</p>
+                </CardContent>
+              </Card>
+            ) : (
+              completedCourses.map(course => (
+                <Card key={course.id}>
+                  <CardContent className="p-6">
+                    <div className="flex gap-4">
+                      <div className="relative">
+                        <img
+                          src={course.thumbnail}
+                          alt={course.title}
+                          className="w-32 h-32 object-cover rounded-lg"
+                        />
+                        <div className="absolute inset-0 bg-green-600/10 rounded-lg flex items-center justify-center">
+                          <Badge className="bg-green-600">
+                            <Trophy className="w-3 h-3 mr-1" />
+                            Completed
+                          </Badge>
+                        </div>
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-start justify-between mb-2">
+                          <div>
+                            <h3 className="font-medium mb-1">{course.title}</h3>
+                            <p className="text-sm text-gray-600">
+                              By {course.instructor.name}
+                            </p>
+                          </div>
+                          <Badge>{course.level}</Badge>
+                        </div>
+                        <div className="space-y-2 mt-4">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-gray-600">Completed on Feb 18, 2026</span>
+                          </div>
+                          <div className="flex gap-2 mt-3">
+                            <Link to={`/certificate/${course.id}`}>
+                              <Button variant="outline" size="sm">
+                                <Eye className="mr-2 h-4 w-4" />
+                                View Certificate
+                              </Button>
+                            </Link>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => handleDownloadCertificate(course.title)}
+                            >
+                              <Download className="mr-2 h-4 w-4" />
+                              Download
+                            </Button>
+                          </div>
                         </div>
                       </div>
                     </div>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Card, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
@@ -20,6 +20,15 @@ export const CertificatePage: React.FC = () => {
   const { courses, user, completeCourse } = useApp();
 
   const course = courses.find(c => c.id === courseId);
+  const isCompleted = user?.completedCourses.includes(courseId!);
+
+  // Automatically mark course as complete when certificate page loads
+  useEffect(() => {
+    if (courseId && !isCompleted) {
+      completeCourse(courseId);
+      toast.success('Congratulations! Course marked as completed!');
+    }
+  }, [courseId, isCompleted, completeCourse]);
 
   if (!course) {
     return (
@@ -197,14 +206,12 @@ export const CertificatePage: React.FC = () => {
                       View Dashboard
                     </Button>
                   </Link>
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start"
-                    onClick={handleComplete}
-                  >
-                    <CheckCircle className="mr-2 h-4 w-4" />
-                    Mark as Completed
-                  </Button>
+                  <Link to="/profile">
+                    <Button variant="outline" className="w-full justify-start">
+                      <Award className="mr-2 h-4 w-4" />
+                      View My Certificates
+                    </Button>
+                  </Link>
                 </div>
               </CardContent>
             </Card>

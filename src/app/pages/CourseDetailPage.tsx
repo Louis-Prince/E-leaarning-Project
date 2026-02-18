@@ -31,6 +31,7 @@ export const CourseDetailPage: React.FC = () => {
 
   const course = courses.find(c => c.id === courseId);
   const isEnrolled = enrolledCourses.some(c => c.id === courseId);
+  const isCompleted = user?.completedCourses.includes(courseId!);
 
   if (!course) {
     return (
@@ -59,6 +60,10 @@ export const CourseDetailPage: React.FC = () => {
     if (firstLesson) {
       navigate(`/lesson/${course.id}/${firstLesson.id}`);
     }
+  };
+
+  const handleViewCertificate = () => {
+    navigate(`/certificate/${course.id}`);
   };
 
   const totalLessons = course.syllabus.reduce((sum, section) => sum + section.lessons.length, 0);
@@ -266,7 +271,27 @@ export const CourseDetailPage: React.FC = () => {
           <div className="lg:col-span-1">
             <Card className="sticky top-24">
               <CardContent className="p-6">
-                {isEnrolled ? (
+                {isCompleted ? (
+                  <div className="space-y-4">
+                    <div className="text-center py-4">
+                      <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-3">
+                        <CheckCircle className="w-8 h-8 text-green-600" />
+                      </div>
+                      <Badge className="bg-green-600 mb-2">
+                        <Award className="w-3 h-3 mr-1" />
+                        Course Completed
+                      </Badge>
+                      <p className="text-sm text-gray-600 mt-2">Congratulations! You've completed this course</p>
+                    </div>
+                    <Button className="w-full" size="lg" variant="outline" onClick={handleViewCertificate}>
+                      <Award className="mr-2 h-5 w-5" />
+                      View Certificate
+                    </Button>
+                    <Button className="w-full" size="lg" onClick={handleStartLearning}>
+                      Review Course Content
+                    </Button>
+                  </div>
+                ) : isEnrolled ? (
                   <div className="space-y-4">
                     <div className="text-center py-4">
                       <CheckCircle className="w-12 h-12 text-green-600 mx-auto mb-2" />

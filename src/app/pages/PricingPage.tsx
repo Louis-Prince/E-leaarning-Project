@@ -1,82 +1,77 @@
-import React, { useState } from "react";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "../components/ui/card";
-import { Button } from "../components/ui/button";
-import { Badge } from "../components/ui/badge";
-import { Switch } from "../components/ui/switch";
-import { Label } from "../components/ui/label";
-import { CheckCircle, Star, Zap, Crown } from "lucide-react";
-import { MainLayout } from "../components/MainLayout";
-import { toast } from "sonner";
+import React, { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
+import { Button } from '../components/ui/button';
+import { Badge } from '../components/ui/badge';
+import { Switch } from '../components/ui/switch';
+import { Label } from '../components/ui/label';
+import { CheckCircle, Star, Zap, Crown } from 'lucide-react';
+import { MainLayout } from '../components/MainLayout';
+import { toast } from 'sonner';
 
 const PRICING_PLANS = [
   {
-    id: "free",
-    name: "Free",
+    id: 'free',
+    name: 'Free',
     icon: Star,
     price: { monthly: 0, yearly: 0 },
-    description: "Perfect for getting started",
+    description: 'Perfect for getting started',
     features: [
-      "Access to free courses",
-      "Basic course materials",
-      "Community forum access",
-      "Mobile app access",
-      "Email support",
+      'Access to free courses',
+      'Basic course materials',
+      'Community forum access',
+      'Mobile app access',
+      'Email support',
     ],
     limitations: [
-      "Limited course selection",
-      "No certificates",
-      "Ads supported",
+      'Limited course selection',
+      'No certificates',
+      'Ads supported',
     ],
     highlighted: false,
-    buttonText: "Get Started",
+    buttonText: 'Get Started',
   },
   {
-    id: "pro",
-    name: "Pro",
+    id: 'pro',
+    name: 'Pro',
     icon: Zap,
-    price: { monthly: 29000, yearly: 290000 },
-    description: "Best for serious learners",
+    price: { monthly: 29, yearly: 290 },
+    description: 'Best for serious learners',
     features: [
-      "Access to all courses",
-      "Downloadable resources",
-      "Certificates of completion",
-      "Ad-free experience",
-      "Priority email support",
-      "Offline course downloads",
-      "Project reviews",
-      "Monthly live Q&A sessions",
+      'Access to all courses',
+      'Downloadable resources',
+      'Certificates of completion',
+      'Ad-free experience',
+      'Priority email support',
+      'Offline course downloads',
+      'Project reviews',
+      'Monthly live Q&A sessions',
     ],
     limitations: [],
     highlighted: true,
-    buttonText: "Start Pro Trial",
-    badge: "Most Popular",
+    buttonText: 'Start Pro Trial',
+    badge: 'Most Popular',
   },
   {
-    id: "premium",
-    name: "Premium",
+    id: 'premium',
+    name: 'Premium',
     icon: Crown,
-    price: { monthly: 49000, yearly: 490000 },
-    description: "For professionals and teams",
+    price: { monthly: 49, yearly: 490 },
+    description: 'For professionals and teams',
     features: [
-      "Everything in Pro",
-      "Personalized learning paths",
-      "One-on-one mentoring sessions",
-      "1-hour monthly instructor call",
-      "Job placement assistance",
-      "LinkedIn certification sharing",
-      "Career counseling",
-      "Early access to new courses",
-      "Custom learning dashboard",
+      'Everything in Pro',
+      'Personalized learning paths',
+      'One-on-one mentoring sessions',
+      '1-hour monthly instructor call',
+      'Job placement assistance',
+      'LinkedIn certification sharing',
+      'Career counseling',
+      'Early access to new courses',
+      'Custom learning dashboard',
     ],
     limitations: [],
     highlighted: false,
-    buttonText: "Go Premium",
-    badge: "Best Value",
+    buttonText: 'Go Premium',
+    badge: 'Best Value',
   },
 ];
 
@@ -101,16 +96,12 @@ export const PricingPage: React.FC = () => {
           <Badge className="mb-4">Pricing Plans</Badge>
           <h1 className="text-4xl mb-4">Choose the perfect plan for you</h1>
           <p className="text-xl text-gray-600">
-            Start learning with our free plan or unlock everything with Pro or
-            Premium
+            Start learning with our free plan or unlock everything with Pro or Premium
           </p>
 
           {/* Billing Toggle */}
           <div className="flex items-center justify-center space-x-4 mt-8">
-            <Label
-              htmlFor="billing-toggle"
-              className={!isYearly ? "font-medium" : "text-gray-600"}
-            >
+            <Label htmlFor="billing-toggle" className={!isYearly ? 'font-medium' : 'text-gray-600'}>
               Monthly
             </Label>
             <Switch
@@ -118,10 +109,7 @@ export const PricingPage: React.FC = () => {
               checked={isYearly}
               onCheckedChange={setIsYearly}
             />
-            <Label
-              htmlFor="billing-toggle"
-              className={isYearly ? "font-medium" : "text-gray-600"}
-            >
+            <Label htmlFor="billing-toggle" className={isYearly ? 'font-medium' : 'text-gray-600'}>
               Yearly
               <Badge variant="secondary" className="ml-2">
                 Save up to 20%
@@ -132,21 +120,18 @@ export const PricingPage: React.FC = () => {
 
         {/* Pricing Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {PRICING_PLANS.map((plan) => {
+          {PRICING_PLANS.map(plan => {
             const Icon = plan.icon;
             const price = isYearly ? plan.price.yearly : plan.price.monthly;
-            const savings = calculateSavings(
-              plan.price.monthly,
-              plan.price.yearly,
-            );
+            const savings = calculateSavings(plan.price.monthly, plan.price.yearly);
 
             return (
               <Card
                 key={plan.id}
                 className={`relative ${
                   plan.highlighted
-                    ? "border-blue-600 shadow-xl scale-105"
-                    : "border-gray-200"
+                    ? 'border-blue-600 shadow-xl scale-105'
+                    : 'border-gray-200'
                 }`}
               >
                 {plan.badge && (
@@ -157,14 +142,10 @@ export const PricingPage: React.FC = () => {
 
                 <CardHeader>
                   <div className="flex items-center justify-between mb-4">
-                    <div
-                      className={`w-12 h-12 rounded-lg flex items-center justify-center ${
-                        plan.highlighted ? "bg-blue-600" : "bg-gray-100"
-                      }`}
-                    >
-                      <Icon
-                        className={`w-6 h-6 ${plan.highlighted ? "text-white" : "text-gray-600"}`}
-                      />
+                    <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${
+                      plan.highlighted ? 'bg-blue-600' : 'bg-gray-100'
+                    }`}>
+                      <Icon className={`w-6 h-6 ${plan.highlighted ? 'text-white' : 'text-gray-600'}`} />
                     </div>
                   </div>
                   <CardTitle className="text-2xl">{plan.name}</CardTitle>
@@ -175,18 +156,15 @@ export const PricingPage: React.FC = () => {
                   {/* Price */}
                   <div className="pt-4 border-t">
                     <div className="flex items-baseline mb-2">
-                      <span className="text-4xl">RWF{price}</span>
+                      <span className="text-4xl">${price}</span>
                       {price > 0 && (
                         <span className="text-gray-600 ml-2">
-                          /{isYearly ? "year" : "month"}
+                          /{isYearly ? 'year' : 'month'}
                         </span>
                       )}
                     </div>
                     {isYearly && savings > 0 && (
-                      <Badge
-                        variant="secondary"
-                        className="bg-green-100 text-green-800"
-                      >
+                      <Badge variant="secondary" className="bg-green-100 text-green-800">
                         Save {savings}%
                       </Badge>
                     )}
@@ -195,7 +173,7 @@ export const PricingPage: React.FC = () => {
                   {/* CTA Button */}
                   <Button
                     className="w-full"
-                    variant={plan.highlighted ? "default" : "outline"}
+                    variant={plan.highlighted ? 'default' : 'outline'}
                     size="lg"
                     onClick={() => handleSubscribe(plan.id)}
                   >
@@ -220,16 +198,13 @@ export const PricingPage: React.FC = () => {
 
         {/* FAQ Section */}
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl text-center mb-8">
-            Frequently Asked Questions
-          </h2>
+          <h2 className="text-3xl text-center mb-8">Frequently Asked Questions</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Card>
               <CardContent className="p-6">
                 <h3 className="font-medium mb-2">Can I switch plans later?</h3>
                 <p className="text-sm text-gray-600">
-                  Yes! You can upgrade or downgrade your plan at any time.
-                  Changes will be reflected in your next billing cycle.
+                  Yes! You can upgrade or downgrade your plan at any time. Changes will be reflected in your next billing cycle.
                 </p>
               </CardContent>
             </Card>
@@ -238,20 +213,16 @@ export const PricingPage: React.FC = () => {
               <CardContent className="p-6">
                 <h3 className="font-medium mb-2">Is there a free trial?</h3>
                 <p className="text-sm text-gray-600">
-                  Pro and Premium plans come with a 7-day free trial. No credit
-                  card required to start.
+                  Pro and Premium plans come with a 7-day free trial. No credit card required to start.
                 </p>
               </CardContent>
             </Card>
 
             <Card>
               <CardContent className="p-6">
-                <h3 className="font-medium mb-2">
-                  What payment methods do you accept?
-                </h3>
+                <h3 className="font-medium mb-2">What payment methods do you accept?</h3>
                 <p className="text-sm text-gray-600">
-                  We accept all major credit cards, PayPal, and bank transfers
-                  for annual plans.
+                  We accept all major credit cards, PayPal, and bank transfers for annual plans.
                 </p>
               </CardContent>
             </Card>
@@ -260,33 +231,25 @@ export const PricingPage: React.FC = () => {
               <CardContent className="p-6">
                 <h3 className="font-medium mb-2">Can I cancel anytime?</h3>
                 <p className="text-sm text-gray-600">
-                  Absolutely! Cancel your subscription anytime with no questions
-                  asked. You'll retain access until the end of your billing
-                  period.
+                  Absolutely! Cancel your subscription anytime with no questions asked. You'll retain access until the end of your billing period.
                 </p>
               </CardContent>
             </Card>
 
             <Card>
               <CardContent className="p-6">
-                <h3 className="font-medium mb-2">
-                  Do you offer student discounts?
-                </h3>
+                <h3 className="font-medium mb-2">Do you offer student discounts?</h3>
                 <p className="text-sm text-gray-600">
-                  Yes! Students get 50% off on Pro and Premium plans. Contact
-                  support with your student ID.
+                  Yes! Students get 50% off on Pro and Premium plans. Contact support with your student ID.
                 </p>
               </CardContent>
             </Card>
 
             <Card>
               <CardContent className="p-6">
-                <h3 className="font-medium mb-2">
-                  Are courses updated regularly?
-                </h3>
+                <h3 className="font-medium mb-2">Are courses updated regularly?</h3>
                 <p className="text-sm text-gray-600">
-                  Yes, our instructors regularly update courses with new content
-                  and ensure materials stay current with industry trends.
+                  Yes, our instructors regularly update courses with new content and ensure materials stay current with industry trends.
                 </p>
               </CardContent>
             </Card>

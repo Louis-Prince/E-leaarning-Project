@@ -43,6 +43,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       enrolledCourses: [],
       completedCourses: [],
       achievements: [],
+      completedLessons: [],
     };
     setUser(newUser);
     setIsAuthenticated(true);
@@ -64,8 +65,19 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   };
 
   const completeLesson = (courseId: string, lessonId: string) => {
-    // Mock implementation - track lesson completion
-    console.log(`Completed lesson ${lessonId} in course ${courseId}`);
+    if (user) {
+      // Check if lesson is already completed
+      const isAlreadyCompleted = user.completedLessons.some(
+        cl => cl.courseId === courseId && cl.lessonId === lessonId
+      );
+      
+      if (!isAlreadyCompleted) {
+        setUser({
+          ...user,
+          completedLessons: [...user.completedLessons, { courseId, lessonId }],
+        });
+      }
+    }
   };
 
   const completeCourse = (courseId: string) => {

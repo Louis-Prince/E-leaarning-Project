@@ -19,7 +19,7 @@ import { toast } from 'sonner';
 
 export const LessonPage: React.FC = () => {
   const { courseId, lessonId } = useParams();
-  const { courses, completeLesson } = useApp();
+  const { courses, completeLesson, user } = useApp();
   const navigate = useNavigate();
   const [showSidebar, setShowSidebar] = useState(true);
 
@@ -236,6 +236,9 @@ export const LessonPage: React.FC = () => {
                     </div>
                     {section.lessons.map(lesson => {
                       const isActive = lesson.id === lessonId;
+                      const isCompleted = user?.completedLessons.some(
+                        cl => cl.courseId === courseId && cl.lessonId === lesson.id
+                      );
                       return (
                         <button
                           key={lesson.id}
@@ -260,6 +263,9 @@ export const LessonPage: React.FC = () => {
                               <div className="text-sm truncate">{lesson.title}</div>
                               <div className="text-xs opacity-75">{lesson.duration}</div>
                             </div>
+                            {isCompleted && (
+                              <CheckCircle className="w-4 h-4 flex-shrink-0 text-green-500" />
+                            )}
                           </div>
                         </button>
                       );

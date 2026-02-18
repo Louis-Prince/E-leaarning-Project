@@ -16,10 +16,12 @@ import {
 } from 'lucide-react';
 import { mockQuiz } from '../data/mock-data';
 import { toast } from 'sonner';
+import { useApp } from '../context/AppContext';
 
 export const QuizPage: React.FC = () => {
   const { courseId, lessonId } = useParams();
   const navigate = useNavigate();
+  const { courses, completeLesson } = useApp();
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<{ [key: number]: number }>({});
   const [showResults, setShowResults] = useState(false);
@@ -28,6 +30,22 @@ export const QuizPage: React.FC = () => {
   const quiz = mockQuiz;
   const question = quiz.questions[currentQuestion];
   const progress = ((currentQuestion + 1) / quiz.questions.length) * 100;
+
+  // Find course and all lessons
+  const course = courses.find(c => c.id === courseId);
+  let allLessons: any[] = [];
+  let currentLessonIndex = -1;
+  
+  if (course) {
+    course.syllabus.forEach(section => {
+      section.lessons.forEach(lesson => {
+        allLessons.push(lesson);
+        if (lesson.id === lessonId) {
+          currentLessonIndex = allLessons.length - 1;
+        }
+      });
+    });
+  }
 
   const handleSelectAnswer = (answerIndex: number) => {
     setSelectedAnswers({ ...selectedAnswers, [currentQuestion]: answerIndex });
@@ -133,7 +151,19 @@ export const QuizPage: React.FC = () => {
                 Retake Quiz
               </Button>
               {passed && (
-                <Button onClick={() => navigate(`/lesson/${courseId}/${lessonId}`)}>
+                <Button onClick={() => {
+                  // Mark quiz lesson as complete
+                  completeLesson(courseId!, lessonId!);
+                  toast.success('Quiz completed!');
+                  
+                  // Navigate to next lesson or certificate
+                  if (currentLessonIndex < allLessons.length - 1) {
+                    const nextLesson = allLessons[currentLessonIndex + 1];
+                    navigate(`/lesson/${courseId}/${nextLesson.id}`);
+                  } else {
+                    navigate(`/certificate/${courseId}`);
+                  }
+                }}>
                   Continue Learning
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
