@@ -365,7 +365,7 @@ export const mockUser: User = {
   id: '1',
   name: 'Prince GATAMBA',
   email: 'prince.gatamba@example.com',
-  avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400',
+  avatar: '',
   role: 'student',
   enrolledCourses: ['1', '2'],
   completedCourses: [],

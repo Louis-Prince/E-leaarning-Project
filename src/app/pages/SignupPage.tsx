@@ -14,6 +14,7 @@ import { Separator } from "../components/ui/separator";
 import { Checkbox } from "../components/ui/checkbox";
 import { GraduationCap, User, Mail, Lock, Chrome, Github } from "lucide-react";
 import { useApp } from "../context/AppContext";
+import Logo from "../assets/R.png";
 
 export const SignupPage: React.FC = () => {
   const [name, setName] = useState("");
@@ -41,8 +42,11 @@ export const SignupPage: React.FC = () => {
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-purple-600 mb-4">
+          {/* <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-purple-600 mb-4">
             <GraduationCap className="w-8 h-8 text-white" />
+          </div> */}
+          <div className="flex justify-center mb-2.5">
+            <img src={Logo} alt="Logo" className="w-auto h-20" />
           </div>
           <h1 className="text-3xl mb-2">Start learning today</h1>
           <p className="text-gray-600">

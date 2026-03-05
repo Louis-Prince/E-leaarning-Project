@@ -294,7 +294,7 @@ export const PricingPage: React.FC = () => {
         </div>
 
         {/* Enterprise Section */}
-        <Card className="bg-gradient-to-r from-blue-600 to-purple-600 text-white max-w-4xl mx-auto">
+        <Card className="bg-gradient-to-r from-[#33A7DF] to-[#2D51A1] text-white max-w-4xl mx-auto">
           <CardContent className="p-12 text-center">
             <h2 className="text-3xl mb-4">Need a plan for your team?</h2>
             <p className="text-xl text-blue-100 mb-6">

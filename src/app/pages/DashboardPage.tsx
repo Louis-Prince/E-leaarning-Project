@@ -1,10 +1,15 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
-import { Button } from '../components/ui/button';
-import { Progress } from '../components/ui/progress';
-import { Badge } from '../components/ui/badge';
-import { Avatar, AvatarFallback, AvatarImage } from '../components/ui/avatar';
+import React from "react";
+import { Link } from "react-router-dom";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "../components/ui/card";
+import { Button } from "../components/ui/button";
+import { Progress } from "../components/ui/progress";
+import { Badge } from "../components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "../components/ui/avatar";
 import {
   BookOpen,
   Clock,
@@ -14,22 +19,22 @@ import {
   Award,
   Target,
   Zap,
-} from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { MainLayout } from '../components/MainLayout';
+} from "lucide-react";
+import { useApp } from "../context/AppContext";
+import { MainLayout } from "../components/MainLayout";
 
 export const DashboardPage: React.FC = () => {
   const { user, enrolledCourses } = useApp();
 
   // Mock progress data
   const weeklyProgress = [
-    { day: 'Mon', hours: 2 },
-    { day: 'Tue', hours: 1.5 },
-    { day: 'Wed', hours: 3 },
-    { day: 'Thu', hours: 2.5 },
-    { day: 'Fri', hours: 1 },
-    { day: 'Sat', hours: 0 },
-    { day: 'Sun', hours: 0 },
+    { day: "Mon", hours: 2 },
+    { day: "Tue", hours: 1.5 },
+    { day: "Wed", hours: 3 },
+    { day: "Thu", hours: 2.5 },
+    { day: "Fri", hours: 1 },
+    { day: "Sat", hours: 0 },
+    { day: "Sun", hours: 0 },
   ];
 
   const totalHours = weeklyProgress.reduce((sum, day) => sum + day.hours, 0);
@@ -38,12 +43,16 @@ export const DashboardPage: React.FC = () => {
     <MainLayout>
       <div className="space-y-8">
         {/* Welcome Section */}
-        <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 text-white">
+        {/* <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 text-white"> */}
+        <div className="bg-gradient-to-r from-[#33A7DF] to-[#2D51A1] rounded-2xl p-8 text-white">
           <div className="flex items-start justify-between flex-wrap gap-4">
             <div>
-              <h1 className="text-3xl mb-2">Welcome back, {user?.name?.split(' ')[0]}! 👋</h1>
+              <h1 className="text-3xl mb-2">
+                Welcome back, {user?.name?.split(" ")[0]}! 👋
+              </h1>
               <p className="text-blue-100 mb-4">
-                You've learned {totalHours} hours this week. Keep up the great work!
+                You've learned {totalHours} hours this week. Keep up the great
+                work!
               </p>
               <Link to="/courses">
                 <Button variant="secondary" size="lg">
@@ -141,7 +150,9 @@ export const DashboardPage: React.FC = () => {
             <div className="flex items-center justify-between">
               <h2 className="text-xl">Continue Learning</h2>
               <Link to="/courses">
-                <Button variant="ghost" size="sm">View all</Button>
+                <Button variant="ghost" size="sm">
+                  View all
+                </Button>
               </Link>
             </div>
 
@@ -150,15 +161,20 @@ export const DashboardPage: React.FC = () => {
                 <CardContent className="p-12 text-center">
                   <BookOpen className="w-12 h-12 text-gray-400 mx-auto mb-4" />
                   <h3 className="text-lg mb-2">No courses yet</h3>
-                  <p className="text-gray-600 mb-4">Start learning by enrolling in a course</p>
+                  <p className="text-gray-600 mb-4">
+                    Start learning by enrolling in a course
+                  </p>
                   <Link to="/courses">
                     <Button>Browse Courses</Button>
                   </Link>
                 </CardContent>
               </Card>
             ) : (
-              enrolledCourses.map(course => (
-                <Card key={course.id} className="hover:shadow-lg transition-shadow">
+              enrolledCourses.map((course) => (
+                <Card
+                  key={course.id}
+                  className="hover:shadow-lg transition-shadow"
+                >
                   <CardContent className="p-6">
                     <div className="flex gap-4">
                       <img
@@ -185,9 +201,11 @@ export const DashboardPage: React.FC = () => {
                           </div>
                           <Progress value={45} />
                           <div className="flex items-center justify-between pt-2">
-                            <span className="text-sm text-gray-600">12 of 27 lessons completed</span>
+                            <span className="text-sm text-gray-600">
+                              12 of 27 lessons completed
+                            </span>
                             <Link to={`/lesson/${course.id}/1-1-1`}>
-                              <Button size="sm">
+                              <Button className="bg-[#4BA847]" size="sm">
                                 <PlayCircle className="mr-2 h-4 w-4" />
                                 Continue
                               </Button>
@@ -213,22 +231,31 @@ export const DashboardPage: React.FC = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                {user?.achievements.slice(0, 3).map(achievement => (
-                  <div key={achievement.id} className="flex items-start space-x-3">
+                {user?.achievements.slice(0, 3).map((achievement) => (
+                  <div
+                    key={achievement.id}
+                    className="flex items-start space-x-3"
+                  >
                     <div className="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center flex-shrink-0">
                       <Trophy className="w-5 h-5 text-yellow-600" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-medium text-sm">{achievement.title}</p>
-                      <p className="text-xs text-gray-600">{achievement.description}</p>
-                      <p className="text-xs text-gray-400 mt-1">{achievement.unlockedAt}</p>
+                      <p className="text-xs text-gray-600">
+                        {achievement.description}
+                      </p>
+                      <p className="text-xs text-gray-400 mt-1">
+                        {achievement.unlockedAt}
+                      </p>
                     </div>
                   </div>
                 ))}
                 {(!user?.achievements || user.achievements.length === 0) && (
                   <div className="text-center py-4">
                     <Trophy className="w-8 h-8 text-gray-300 mx-auto mb-2" />
-                    <p className="text-sm text-gray-500">Complete courses to unlock achievements</p>
+                    <p className="text-sm text-gray-500">
+                      Complete courses to unlock achievements
+                    </p>
                   </div>
                 )}
               </CardContent>
@@ -241,7 +268,7 @@ export const DashboardPage: React.FC = () => {
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  {weeklyProgress.map(day => (
+                  {weeklyProgress.map((day) => (
                     <div key={day.day}>
                       <div className="flex items-center justify-between text-sm mb-1">
                         <span className="text-gray-600">{day.day}</span>
@@ -249,7 +276,7 @@ export const DashboardPage: React.FC = () => {
                       </div>
                       <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-gradient-to-r from-blue-500 to-purple-500 rounded-full transition-all"
+                          className="h-full bg-gradient-to-r from-[#33A7DF] to-[#2D51A1] rounded-full transition-all"
                           style={{ width: `${(day.hours / 3) * 100}%` }}
                         />
                       </div>

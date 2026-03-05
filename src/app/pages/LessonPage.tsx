@@ -1,9 +1,14 @@
-import React, { useState } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
-import { Card, CardContent } from '../components/ui/card';
-import { Button } from '../components/ui/button';
-import { Progress } from '../components/ui/progress';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
+import React, { useState } from "react";
+import { useParams, useNavigate, Link } from "react-router-dom";
+import { Card, CardContent } from "../components/ui/card";
+import { Button } from "../components/ui/button";
+import { Progress } from "../components/ui/progress";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "../components/ui/tabs";
 import {
   ChevronLeft,
   ChevronRight,
@@ -13,9 +18,9 @@ import {
   List,
   MessageSquare,
   X,
-} from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { toast } from 'sonner';
+} from "lucide-react";
+import { useApp } from "../context/AppContext";
+import { toast } from "sonner";
 
 export const LessonPage: React.FC = () => {
   const { courseId, lessonId } = useParams();
@@ -23,7 +28,7 @@ export const LessonPage: React.FC = () => {
   const navigate = useNavigate();
   const [showSidebar, setShowSidebar] = useState(true);
 
-  const course = courses.find(c => c.id === courseId);
+  const course = courses.find((c) => c.id === courseId);
 
   if (!course) {
     return (
@@ -44,8 +49,8 @@ export const LessonPage: React.FC = () => {
   let lessonIndex = 0;
   let allLessons: any[] = [];
 
-  course.syllabus.forEach(section => {
-    section.lessons.forEach(lesson => {
+  course.syllabus.forEach((section) => {
+    section.lessons.forEach((lesson) => {
       allLessons.push({ ...lesson, sectionTitle: section.title });
       if (lesson.id === lessonId) {
         currentLesson = lesson;
@@ -67,12 +72,12 @@ export const LessonPage: React.FC = () => {
     );
   }
 
-  lessonIndex = allLessons.findIndex(l => l.id === lessonId);
+  lessonIndex = allLessons.findIndex((l) => l.id === lessonId);
   const progress = ((lessonIndex + 1) / allLessons.length) * 100;
 
   const handleCompleteLesson = () => {
     completeLesson(courseId!, lessonId!);
-    toast.success('Lesson completed!');
+    toast.success("Lesson completed!");
     handleNext();
   };
 
@@ -95,11 +100,15 @@ export const LessonPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-900 flex flex-col">
       {/* Header */}
-      <header className="bg-gray-800 border-b border-gray-700 px-4 py-3">
+      <header className="bg-gray-800 border-b border-gray-700 px-4 py-3 sticky top-0 z-10">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-4">
             <Link to={`/course/${courseId}`}>
-              <Button variant="ghost" size="sm" className="text-white hover:text-white hover:bg-gray-700">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-white hover:text-white hover:bg-gray-700"
+              >
                 <X className="h-5 w-5" />
               </Button>
             </Link>
@@ -118,7 +127,7 @@ export const LessonPage: React.FC = () => {
           </Button>
         </div>
         <div className="mt-3">
-          <div className="flex items-center justify-between text-sm text-gray-400 mb-1">
+          <div className="flex items-center justify-between text-sm text-[#FFFFFF] mb-1 text-bold">
             <span>Course Progress</span>
             <span>{Math.round(progress)}%</span>
           </div>
@@ -131,12 +140,14 @@ export const LessonPage: React.FC = () => {
         <div className="flex-1 overflow-auto">
           <div className="max-w-4xl mx-auto p-6">
             {/* Video Player */}
-            {currentLesson.type === 'video' && (
+            {currentLesson.type === "video" && (
               <div className="bg-black rounded-lg mb-6 aspect-video flex items-center justify-center">
                 <div className="text-center text-white">
                   <PlayCircle className="w-20 h-20 mx-auto mb-4 opacity-50" />
                   <p className="text-gray-400">Video Player</p>
-                  <p className="text-sm text-gray-500 mt-2">Duration: {currentLesson.duration}</p>
+                  <p className="text-sm text-gray-500 mt-2">
+                    Duration: {currentLesson.duration}
+                  </p>
                 </div>
               </div>
             )}
@@ -146,10 +157,16 @@ export const LessonPage: React.FC = () => {
               <CardContent className="p-6">
                 <Tabs defaultValue="overview" className="w-full">
                   <TabsList className="grid w-full grid-cols-2 bg-gray-700">
-                    <TabsTrigger value="overview" className="data-[state=active]:bg-gray-600 text-white">
+                    <TabsTrigger
+                      value="overview"
+                      className="data-[state=active]:bg-gray-600 text-white"
+                    >
                       Overview
                     </TabsTrigger>
-                    <TabsTrigger value="notes" className="data-[state=active]:bg-gray-600 text-white">
+                    <TabsTrigger
+                      value="notes"
+                      className="data-[state=active]:bg-gray-600 text-white"
+                    >
                       Notes
                     </TabsTrigger>
                   </TabsList>
@@ -158,9 +175,10 @@ export const LessonPage: React.FC = () => {
                     <h2 className="text-2xl mb-4">{currentLesson.title}</h2>
                     <div className="prose prose-invert max-w-none">
                       <p className="text-gray-300 mb-4">
-                        Welcome to this lesson! In this session, you'll learn about the fundamentals
-                        and practical applications of the topic. Make sure to follow along and try
-                        the examples yourself.
+                        Welcome to this lesson! In this session, you'll learn
+                        about the fundamentals and practical applications of the
+                        topic. Make sure to follow along and try the examples
+                        yourself.
                       </p>
 
                       <h3 className="text-xl mt-6 mb-3">Key Learning Points</h3>
@@ -174,8 +192,9 @@ export const LessonPage: React.FC = () => {
                       <h3 className="text-xl mt-6 mb-3">Practice Exercise</h3>
                       <div className="bg-gray-700 rounded-lg p-4">
                         <p className="text-gray-300 mb-2">
-                          Try implementing what you've learned in this lesson. Create a simple
-                          example that demonstrates the concepts covered.
+                          Try implementing what you've learned in this lesson.
+                          Create a simple example that demonstrates the concepts
+                          covered.
                         </p>
                         <code className="text-sm text-blue-400">
                           // Your code here
@@ -188,7 +207,9 @@ export const LessonPage: React.FC = () => {
                     <div className="text-center py-12 text-gray-400">
                       <MessageSquare className="w-12 h-12 mx-auto mb-4 opacity-50" />
                       <p>Your notes will appear here</p>
-                      <p className="text-sm mt-2">Take notes as you learn to reinforce your understanding</p>
+                      <p className="text-sm mt-2">
+                        Take notes as you learn to reinforce your understanding
+                      </p>
                     </div>
                   </TabsContent>
                 </Tabs>
@@ -206,7 +227,7 @@ export const LessonPage: React.FC = () => {
                   </Button>
 
                   <div className="flex items-center space-x-3">
-                    {currentLesson.type === 'quiz' ? (
+                    {currentLesson.type === "quiz" ? (
                       <Link to={`/quiz/${courseId}/${lessonId}`}>
                         <Button>Start Quiz</Button>
                       </Link>
@@ -234,34 +255,41 @@ export const LessonPage: React.FC = () => {
                     <div className="text-sm font-medium text-gray-300 mb-2 mt-4">
                       {sectionIdx + 1}. {section.title}
                     </div>
-                    {section.lessons.map(lesson => {
+                    {section.lessons.map((lesson) => {
                       const isActive = lesson.id === lessonId;
                       const isCompleted = user?.completedLessons.some(
-                        cl => cl.courseId === courseId && cl.lessonId === lesson.id
+                        (cl) =>
+                          cl.courseId === courseId && cl.lessonId === lesson.id,
                       );
                       return (
                         <button
                           key={lesson.id}
-                          onClick={() => navigate(`/lesson/${courseId}/${lesson.id}`)}
+                          onClick={() =>
+                            navigate(`/lesson/${courseId}/${lesson.id}`)
+                          }
                           className={`w-full text-left p-3 rounded-lg transition-colors ${
                             isActive
-                              ? 'bg-blue-600 text-white'
-                              : 'text-gray-300 hover:bg-gray-700'
+                              ? "bg-blue-600 text-white"
+                              : "text-gray-300 hover:bg-gray-700"
                           }`}
                         >
                           <div className="flex items-center space-x-3">
-                            {lesson.type === 'video' && (
+                            {lesson.type === "video" && (
                               <PlayCircle className="w-4 h-4 flex-shrink-0" />
                             )}
-                            {lesson.type === 'reading' && (
+                            {lesson.type === "reading" && (
                               <FileText className="w-4 h-4 flex-shrink-0" />
                             )}
-                            {lesson.type === 'quiz' && (
+                            {lesson.type === "quiz" && (
                               <CheckCircle className="w-4 h-4 flex-shrink-0" />
                             )}
                             <div className="flex-1 min-w-0">
-                              <div className="text-sm truncate">{lesson.title}</div>
-                              <div className="text-xs opacity-75">{lesson.duration}</div>
+                              <div className="text-sm truncate">
+                                {lesson.title}
+                              </div>
+                              <div className="text-xs opacity-75">
+                                {lesson.duration}
+                              </div>
                             </div>
                             {isCompleted && (
                               <CheckCircle className="w-4 h-4 flex-shrink-0 text-green-500" />

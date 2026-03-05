@@ -1,12 +1,22 @@
-import React, { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
-import { Button } from '../components/ui/button';
-import { Input } from '../components/ui/input';
-import { Label } from '../components/ui/label';
-import { Avatar, AvatarFallback, AvatarImage } from '../components/ui/avatar';
-import { Badge } from '../components/ui/badge';
-import { Progress } from '../components/ui/progress';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
+import React, { useState } from "react";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "../components/ui/card";
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
+import { Label } from "../components/ui/label";
+import { Avatar, AvatarFallback, AvatarImage } from "../components/ui/avatar";
+import { Badge } from "../components/ui/badge";
+import { Progress } from "../components/ui/progress";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "../components/ui/tabs";
 import {
   User,
   Mail,
@@ -19,20 +29,20 @@ import {
   Trophy,
   Download,
   Eye,
-} from 'lucide-react';
-import { useApp } from '../context/AppContext';
-import { MainLayout } from '../components/MainLayout';
-import { toast } from 'sonner';
-import { Link } from 'react-router-dom';
+} from "lucide-react";
+import { useApp } from "../context/AppContext";
+import { MainLayout } from "../components/MainLayout";
+import { toast } from "sonner";
+import { Link } from "react-router-dom";
 
 export const ProfilePage: React.FC = () => {
   const { user, enrolledCourses, courses } = useApp();
   const [isEditing, setIsEditing] = useState(false);
-  const [name, setName] = useState(user?.name || '');
-  const [email, setEmail] = useState(user?.email || '');
+  const [name, setName] = useState(user?.name || "");
+  const [email, setEmail] = useState(user?.email || "");
 
   const handleSave = () => {
-    toast.success('Profile updated successfully!');
+    toast.success("Profile updated successfully!");
     setIsEditing(false);
   };
 
@@ -41,8 +51,8 @@ export const ProfilePage: React.FC = () => {
   const coursesInProgress = enrolledCourses.length;
 
   // Get completed courses
-  const completedCourses = courses.filter(course =>
-    user?.completedCourses.includes(course.id)
+  const completedCourses = courses.filter((course) =>
+    user?.completedCourses.includes(course.id),
   );
 
   const handleDownloadCertificate = (courseName: string) => {
@@ -61,9 +71,9 @@ export const ProfilePage: React.FC = () => {
                   <AvatarImage src={user?.avatar} alt={user?.name} />
                   <AvatarFallback className="text-3xl">
                     {user?.name
-                      ?.split(' ')
-                      .map(n => n[0])
-                      .join('')
+                      ?.split(" ")
+                      .map((n) => n[0])
+                      .join("")
                       .toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
@@ -84,7 +94,7 @@ export const ProfilePage: React.FC = () => {
                       <Input
                         id="name"
                         value={name}
-                        onChange={e => setName(e.target.value)}
+                        onChange={(e) => setName(e.target.value)}
                       />
                     </div>
                     <div>
@@ -93,12 +103,15 @@ export const ProfilePage: React.FC = () => {
                         id="email"
                         type="email"
                         value={email}
-                        onChange={e => setEmail(e.target.value)}
+                        onChange={(e) => setEmail(e.target.value)}
                       />
                     </div>
                     <div className="flex space-x-2">
                       <Button onClick={handleSave}>Save Changes</Button>
-                      <Button variant="outline" onClick={() => setIsEditing(false)}>
+                      <Button
+                        variant="outline"
+                        onClick={() => setIsEditing(false)}
+                      >
                         Cancel
                       </Button>
                     </div>
@@ -165,11 +178,13 @@ export const ProfilePage: React.FC = () => {
                 <CardContent className="p-12 text-center">
                   <BookOpen className="w-12 h-12 text-gray-400 mx-auto mb-4" />
                   <h3 className="text-lg mb-2">No courses yet</h3>
-                  <p className="text-gray-600">Start learning by enrolling in a course</p>
+                  <p className="text-gray-600">
+                    Start learning by enrolling in a course
+                  </p>
                 </CardContent>
               </Card>
             ) : (
-              enrolledCourses.map(course => (
+              enrolledCourses.map((course) => (
                 <Card key={course.id}>
                   <CardContent className="p-6">
                     <div className="flex gap-4">
@@ -194,7 +209,9 @@ export const ProfilePage: React.FC = () => {
                             <span className="font-medium">45%</span>
                           </div>
                           <Progress value={45} />
-                          <p className="text-sm text-gray-600">12 of 27 lessons completed</p>
+                          <p className="text-sm text-gray-600">
+                            12 of 27 lessons completed
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -210,11 +227,13 @@ export const ProfilePage: React.FC = () => {
                 <CardContent className="p-12 text-center">
                   <Trophy className="w-12 h-12 text-gray-400 mx-auto mb-4" />
                   <h3 className="text-lg mb-2">No certificates yet</h3>
-                  <p className="text-gray-600">Complete a course to earn a certificate</p>
+                  <p className="text-gray-600">
+                    Complete a course to earn a certificate
+                  </p>
                 </CardContent>
               </Card>
             ) : (
-              completedCourses.map(course => (
+              completedCourses.map((course) => (
                 <Card key={course.id}>
                   <CardContent className="p-6">
                     <div className="flex gap-4">
@@ -243,7 +262,9 @@ export const ProfilePage: React.FC = () => {
                         </div>
                         <div className="space-y-2 mt-4">
                           <div className="flex items-center justify-between">
-                            <span className="text-sm text-gray-600">Completed on Feb 18, 2026</span>
+                            <span className="text-sm text-gray-600">
+                              Completed on Feb 18, 2026
+                            </span>
                           </div>
                           <div className="flex gap-2 mt-3">
                             <Link to={`/certificate/${course.id}`}>
@@ -255,7 +276,9 @@ export const ProfilePage: React.FC = () => {
                             <Button
                               variant="outline"
                               size="sm"
-                              onClick={() => handleDownloadCertificate(course.title)}
+                              onClick={() =>
+                                handleDownloadCertificate(course.title)
+                              }
                             >
                               <Download className="mr-2 h-4 w-4" />
                               Download
@@ -272,15 +295,19 @@ export const ProfilePage: React.FC = () => {
 
           <TabsContent value="achievements" className="space-y-4 mt-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {user?.achievements.map(achievement => (
+              {user?.achievements.map((achievement) => (
                 <Card key={achievement.id}>
                   <CardContent className="p-6 text-center">
                     <div className="w-16 h-16 rounded-full bg-yellow-100 flex items-center justify-center mx-auto mb-4">
                       <Trophy className="w-8 h-8 text-yellow-600" />
                     </div>
                     <h3 className="font-medium mb-2">{achievement.title}</h3>
-                    <p className="text-sm text-gray-600 mb-3">{achievement.description}</p>
-                    <p className="text-xs text-gray-500">Unlocked on {achievement.unlockedAt}</p>
+                    <p className="text-sm text-gray-600 mb-3">
+                      {achievement.description}
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      Unlocked on {achievement.unlockedAt}
+                    </p>
                   </CardContent>
                 </Card>
               ))}
@@ -292,7 +319,9 @@ export const ProfilePage: React.FC = () => {
                     <Award className="w-8 h-8 text-gray-400" />
                   </div>
                   <h3 className="font-medium mb-2">Complete 5 Courses</h3>
-                  <p className="text-sm text-gray-600 mb-3">Complete 5 courses to unlock</p>
+                  <p className="text-sm text-gray-600 mb-3">
+                    Complete 5 courses to unlock
+                  </p>
                   <Progress value={40} className="h-2" />
                   <p className="text-xs text-gray-500 mt-2">2 of 5 completed</p>
                 </CardContent>
@@ -304,7 +333,9 @@ export const ProfilePage: React.FC = () => {
                     <Award className="w-8 h-8 text-gray-400" />
                   </div>
                   <h3 className="font-medium mb-2">30-Day Streak</h3>
-                  <p className="text-sm text-gray-600 mb-3">Learn for 30 days in a row</p>
+                  <p className="text-sm text-gray-600 mb-3">
+                    Learn for 30 days in a row
+                  </p>
                   <Progress value={17} className="h-2" />
                   <p className="text-xs text-gray-500 mt-2">5 of 30 days</p>
                 </CardContent>
@@ -323,7 +354,9 @@ export const ProfilePage: React.FC = () => {
                     <BookOpen className="w-5 h-5 text-green-600" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-sm">Completed lesson "HTML Fundamentals"</p>
+                    <p className="text-sm">
+                      Completed lesson "HTML Fundamentals"
+                    </p>
                     <p className="text-xs text-gray-500">2 hours ago</p>
                   </div>
                 </div>
@@ -343,7 +376,9 @@ export const ProfilePage: React.FC = () => {
                     <Clock className="w-5 h-5 text-purple-600" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-sm">Started "Complete Web Development Bootcamp"</p>
+                    <p className="text-sm">
+                      Started "Complete Web Development Bootcamp"
+                    </p>
                     <p className="text-xs text-gray-500">3 days ago</p>
                   </div>
                 </div>

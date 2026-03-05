@@ -25,6 +25,7 @@ import {
   CreditCard,
 } from "lucide-react";
 import { useApp } from "../context/AppContext";
+import Logo from "../assets/R.png";
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -57,10 +58,13 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <Link to="/dashboard" className="flex items-center space-x-2">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center">
+              {/* <div className="w-10 h-10 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center">
                 <GraduationCap className="w-6 h-6 text-white" />
+              </div> */}
+              <div className="flex justify-center mb-2.5">
+                <img src={Logo} alt="Logo" className="w-auto h-14" />
               </div>
-              <span className="text-xl hidden sm:block"> NISR LearnHub</span>
+              <span className="text-xl hidden sm:block">LearnHub</span>
             </Link>
 
             {/* Desktop Navigation */}
